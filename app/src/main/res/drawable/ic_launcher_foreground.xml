@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Παστέλ ραδιοφωνάκι για το εικονίδιο -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- κεραία -->
+    <path
+        android:pathData="M44,43 L63,31"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF9D7FB8" />
+    <path
+        android:fillColor="#FFF497B6"
+        android:pathData="M60,31 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <!-- σώμα -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,42 H70 A8,8 0 0 1 78,50 V66 A8,8 0 0 1 70,74 H38 A8,8 0 0 1 30,66 V50 A8,8 0 0 1 38,42 Z" />
+    <!-- μεγάφωνο -->
+    <path
+        android:fillColor="#FFFFC8DD"
+        android:pathData="M34,58 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
+    <path
+        android:fillColor="#FFF497B6"
+        android:pathData="M39,58 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- κλίμακα -->
+    <path
+        android:fillColor="#FFBDE0FE"
+        android:pathData="M58,49 h14 v4 h-14 z" />
+    <path
+        android:fillColor="#FFCDEAC0"
+        android:pathData="M58,56 h14 v4 h-14 z" />
+    <path
+        android:fillColor="#FFCDB4DB"
+        android:pathData="M58,63 h14 v4 h-14 z" />
+</vector>
