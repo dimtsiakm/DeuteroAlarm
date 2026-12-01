@@ -1,50 +1,48 @@
 # Deftero Alarm 📻
 
-Ξυπνητήρι για Android που την ώρα αφύπνισης παίζει **live το Δεύτερο Πρόγραμμα της ΕΡΤ**
+An Android alarm clock that plays **ERT's Deftero Programma live** when it's time to wake up
 (`https://radiostreaming.ert.gr/ert-deftero`).
 
-Η εφαρμογή είναι στα αγγλικά.
-
-## Τι κάνει
+## What it does
 
 | | |
 |---|---|
-| Toggle | Ενεργό / ανενεργό, με αντίστροφη μέτρηση «Waking up in 7 hours and 23 minutes» |
-| Ώρα & ημέρες | Επιλογή ώρας (24ωρο) και ημερών· «Once» κλείνει μόνο του μετά |
-| WiFi | Αν **δεν υπάρχει internet**: ανοίγει το WiFi (αν είναι κλειστό) και περιμένει. Κενό πεδίο → όποιο γνωστό δίκτυο. Με όνομα → συνδέεται σε αυτό (αν σε 1 λεπτό δεν τα καταφέρει, δέχεται όποιο άλλο έχει internet) |
-| Ένταση | Γραμμικά **0% → 85% σε 10 λεπτά**, από τη στιγμή που ακουστεί ήχος. Το κανάλι «Ξυπνητήρι» του κινητού πάει στο max και επανέρχεται μετά |
-| Εφεδρικό | Αν σε **2 λεπτά** δεν παίζει το stream → ο ήχος ξυπνητηριού του κινητού (ή ένα ενσωματωμένο απαλό «ντιν-νταν») με το ίδιο fade-in. Αν κοπεί το stream ενώ παίζει, ξαναδοκιμάζει 3 φορές |
-| Stop | Στην οθόνη αφύπνισης (ανοίγει και πάνω από την κλειδαριά), στην ειδοποίηση και στην κεντρική οθόνη. Σβήνει μόνο του μετά από 1 ώρα |
-| Στατιστικά | `stats.json` με κάθε ξύπνημα· στην εφαρμογή: μέσος όρος, τελευταίο, γράφημα και «Share JSON» |
+| Toggle | On / off, with a countdown: "Waking up in 7 hours and 23 minutes" |
+| Time & days | Pick a time (24-hour) and days. "Once" switches itself off afterwards |
+| WiFi | If **there's no internet**: turns WiFi on (if it's off) and waits. Empty field → any known network. With a name → connects to that one (if it can't within 1 minute, it accepts any other network with internet) |
+| Volume | Linear **0% → 85% over 10 minutes**, starting when sound is first heard. The phone's "Alarm" channel is set to max and restored afterwards |
+| Fallback | If the stream isn't playing within **2 minutes** → the phone's alarm sound (or a built-in soft "ding-dong") with the same fade-in. If the stream drops while playing, it retries 3 times |
+| Stop | On the alarm screen (also shows over the lock screen), in the notification and on the main screen. Stops by itself after 1 hour |
+| Stats | `stats.json` with every wake-up. In the app: average, last, a chart and "Share JSON" |
 
-## Build & εγκατάσταση
+## Build & install
 
-1. Android Studio (Ladybug ή νεότερο) → **Open** → τον φάκελο `DefteroAlarm`.
-2. Περίμενε το Gradle sync.
-3. Σύνδεσε το κινητό με USB debugging και πάτα **Run ▶**,
-   ή **Build → Build APK(s)** και πέρασε το `app/build/outputs/apk/debug/app-debug.apk` στο κινητό.
+1. Android Studio (Ladybug or newer) → **Open** → the `DefteroAlarm` folder.
+2. Wait for the Gradle sync.
+3. Connect the phone with USB debugging and press **Run ▶**,
+   or **Build → Build APK(s)** and copy `app/build/outputs/apk/debug/app-debug.apk` to the phone.
 
-## Πρώτη φορά
+## First run
 
-Η κάρτα «SETUP NEEDED» δείχνει ό,τι λείπει. Πάτα «Open» σε καθένα:
-- **Άδεια τοποθεσίας** – το Android την απαιτεί για να βλέπει ονόματα WiFi.
-- **Ειδοποιήσεις** και **ειδοποιήσεις πλήρους οθόνης** (Android 14+).
-- **Βελτιστοποίηση μπαταρίας** → εξαίρεση. Σε Xiaomi/Huawei/Samsung δες και το «Autostart» / «Μη περιορισμένη μπαταρία».
+The "SETUP NEEDED" card shows what's missing. Tap "Open" on each:
+- **Location permission** – Android requires it to see WiFi network names.
+- **Notifications** and **full-screen notifications** (Android 14+).
+- **Battery optimization** → exempt the app. On Xiaomi/Huawei/Samsung also check "Autostart" / "Unrestricted battery".
 
-Μετά πάτα **Test now** (δεν μετράει στα στατιστικά).
+Then press **Test now** (it doesn't count towards the stats).
 
-## Γιατί targetSdk 28
+## Why targetSdk 28
 
-Από Android 10 και μετά, εφαρμογές που στοχεύουν νεότερο Android **δεν μπορούν** να ανοίξουν
-το WiFi ή να συνδεθούν σιωπηλά σε αποθηκευμένο δίκτυο. Με `targetSdk = 28` το επιτρέπει ακόμα.
-Συνέπειες:
-- Δεν μπορεί να ανέβει στο Play Store (για προσωπική χρήση δεν πειράζει).
-- Στην εγκατάσταση/πρώτο άνοιγμα μπορεί να δεις «Η εφαρμογή δημιουργήθηκε για παλαιότερη έκδοση Android» ή προειδοποίηση του Play Protect → «Εγκατάσταση οπωσδήποτε» / OK.
-- Η σύνδεση σε **συγκεκριμένο** δίκτυο δουλεύει μόνο αν είναι ήδη αποθηκευμένο στο κινητό. Το όνομα είναι case-sensitive. Σε μερικές πολύ νέες εκδόσεις Android ο κατασκευαστής μπορεί να το αγνοήσει· τότε το κινητό συνδέεται ούτως ή άλλως στο γνωστό δίκτυο που βρει.
+From Android 10 onwards, apps targeting newer Android versions **can't** turn WiFi on
+or silently connect to a saved network. With `targetSdk = 28` this is still allowed.
+Consequences:
+- It can't be published on the Play Store (fine for personal use).
+- On install/first launch you may see "This app was built for an older version of Android" or a Play Protect warning → "Install anyway" / OK.
+- Connecting to a **specific** network only works if it's already saved on the phone. The name is case-sensitive. On some very recent Android versions the manufacturer may ignore it; the phone then connects to whichever known network it finds anyway.
 
-## Το stats.json
+## stats.json
 
-Βρίσκεται στο `/data/data/gr.deftero.alarm/files/stats.json` (το παίρνεις με «Share JSON»).
+Located at `/data/data/gr.deftero.alarm/files/stats.json` (get it with "Share JSON").
 
 ```json
 {
@@ -82,11 +80,11 @@
 }
 ```
 
-- `secondsToDismiss`: από τη στιγμή που χτύπησε μέχρι το «Stop» (το κύριο στατιστικό).
-- `secondsListened`: πόση ώρα ακουγόταν ήχος.
-- `dismissedVia`: `app`, `notification`, `timeout` (1 ώρα).
+- `secondsToDismiss`: from the moment the alarm went off until "Stop" (the main stat).
+- `secondsListened`: how long sound was audible.
+- `dismissedVia`: `app`, `notification`, `timeout` (1 hour).
 
-## Αλλαγές που ίσως θες
+## Things you might want to change
 
-Όλα στην αρχή του `AlarmService.kt`:
-`STREAM_URL`, `RAMP_MS` (10΄), `MAX_VOLUME` (0.85), `FALLBACK_AFTER_MS` (2΄), `AUTO_STOP_MS` (1 ώρα).
+All at the top of `AlarmService.kt`:
+`STREAM_URL`, `RAMP_MS` (10 min), `MAX_VOLUME` (0.85), `FALLBACK_AFTER_MS` (2 min), `AUTO_STOP_MS` (1 hour).
